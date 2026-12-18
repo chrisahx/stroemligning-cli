@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Stroem.Cli/Stroem.Cli.csproj" />
+    <Project Path="src/Stroem.Core/Stroem.Core.csproj" />
+  </Folder>
+</Solution>
