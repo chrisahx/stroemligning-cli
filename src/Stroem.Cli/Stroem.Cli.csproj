@@ -11,6 +11,12 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <AssemblyName>stroem</AssemblyName>
+    <Version>0.1.0</Version>
+    <Product>Stroem CLI</Product>
+    <Description>Anonymous Strømligning electricity discovery and prices with local SQLite state.</Description>
+    <RepositoryUrl>https://github.com/chrisahx/stroemligning-cli</RepositoryUrl>
+    <IsPackable>false</IsPackable>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
