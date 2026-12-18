@@ -11,4 +11,7 @@
     <ProjectReference Include="../../src/Stroem.Core/Stroem.Core.csproj" />
     <None Update="Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Stroem.Cli\Stroem.Cli.csproj" />
+  </ItemGroup>
 </Project>
