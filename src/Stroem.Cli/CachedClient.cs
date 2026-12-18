@@ -27,6 +27,13 @@ internal sealed class CachedClient
         return GetAsync("companies:" + region, () => _client.GetCompaniesAsync(region, cancellationToken), (_, now) => now.AddHours(24), cancellationToken);
     }
 
+    /// <summary>Gets detailed companies separately from the lean catalogue.</summary>
+    public Task<CacheResult<IReadOnlyList<Company>>> GetCompanyDetailsAsync(string region, CancellationToken cancellationToken = default)
+    {
+        if (region is not ("DK1" or "DK2")) { throw new ArgumentException("Region must be DK1 or DK2.", nameof(region)); }
+        return GetAsync("companies-full:" + region, () => _client.GetCompanyDetailsAsync(region, cancellationToken), (_, now) => now.AddHours(24), cancellationToken);
+    }
+
     /// <summary>Gets grid suppliers.</summary>
     public Task<CacheResult<IReadOnlyList<Supplier>>> GetSuppliersAsync(CancellationToken cancellationToken = default)
         => GetAsync("suppliers", () => _client.GetSuppliersAsync(cancellationToken), (_, now) => now.AddHours(24), cancellationToken);

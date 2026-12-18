@@ -29,6 +29,8 @@ public sealed class StroemService : IDisposable
 
     /// <summary>Gets companies for a region.</summary>
     public Task<CacheResult<IReadOnlyList<Company>>> GetCompaniesAsync(string region, CancellationToken cancellationToken = default) => _cache.GetCompaniesAsync(region, cancellationToken);
+    /// <summary>Gets detailed companies for a region.</summary>
+    public Task<CacheResult<IReadOnlyList<Company>>> GetCompanyDetailsAsync(string region, CancellationToken cancellationToken = default) => _cache.GetCompanyDetailsAsync(region, cancellationToken);
     /// <summary>Gets grid suppliers.</summary>
     public Task<CacheResult<IReadOnlyList<Supplier>>> GetSuppliersAsync(CancellationToken cancellationToken = default) => _cache.GetSuppliersAsync(cancellationToken);
     /// <summary>Looks up suppliers without storing the location.</summary>

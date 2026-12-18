@@ -38,8 +38,13 @@ public sealed class ProfileStore
         return ReadRow(command)?.Profile;
     }
 
+    /// <summary>Intentionally replaces the complete selection; callers must verify catalogue IDs.</summary>
+    public void ReplaceCompleteSelection(Profile profile) => SaveCore(profile, true);
+
     /// <summary>Atomically replaces the profile.</summary>
-    public void Save(Profile profile)
+    public void Save(Profile profile) => SaveCore(profile, false);
+
+    private void SaveCore(Profile profile, bool completeReplacement)
     {
         Validate(profile);
         using SqliteConnection connection = _database.Open();
@@ -47,7 +52,7 @@ public sealed class ProfileStore
         using SqliteCommand command = connection.CreateCommand();
         command.Transaction = transaction;
         Profile? previous = ReadRow(command)?.Profile;
-        ValidateReplacement(previous, profile);
+        if (!completeReplacement) { ValidateReplacement(previous, profile); }
         command.CommandText = "INSERT INTO profile(id,value,updated) VALUES(1,$value,$updated) ON CONFLICT(id) DO UPDATE SET value=excluded.value,updated=excluded.updated";
         command.Parameters.AddWithValue("$value", JsonSerializer.Serialize(profile));
         command.Parameters.AddWithValue("$updated", _clock.GetUtcNow().UtcTicks);

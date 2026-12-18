@@ -21,6 +21,12 @@ public sealed class StroemClient(HttpClient httpClient, TimeProvider? clock = nu
         if (region is not ("DK1" or "DK2")) { throw new ArgumentException("Region must be DK1 or DK2.", nameof(region)); }
         return GetAsync<Company>($"/api/companies?region={Uri.EscapeDataString(region)}&lean=true", cancellationToken);
     }
+    /// <summary>Lists companies with detailed agreement metadata for a region.</summary>
+    public Task<IReadOnlyList<Company>> GetCompanyDetailsAsync(string region, CancellationToken cancellationToken = default)
+    {
+        if (region is not ("DK1" or "DK2")) { throw new ArgumentException("Region must be DK1 or DK2.", nameof(region)); }
+        return GetAsync<Company>($"/api/companies?region={Uri.EscapeDataString(region)}&lean=false", cancellationToken);
+    }
     /// <summary>Lists grid suppliers.</summary>
     public Task<IReadOnlyList<Supplier>> GetSuppliersAsync(CancellationToken cancellationToken = default) => GetAsync<Supplier>("/api/suppliers", cancellationToken);
 
@@ -171,7 +177,11 @@ public sealed class StroemClient(HttpClient httpClient, TimeProvider? clock = nu
 public sealed record Company([property: JsonRequired] string Slug, [property: JsonRequired] string Name, [property: JsonRequired] IReadOnlyList<Product> Products);
 /// <summary>Electricity agreement.</summary>
 /// <param name="Id">Stable ID.</param><param name="Name">Display name.</param><param name="ProductType">Type.</param><param name="PaymentType">Payment type.</param><param name="PaymentFrequency">Frequency.</param>
-public sealed record Product([property: JsonRequired] string Id, [property: JsonRequired] string Name, string? ProductType, string? PaymentType, string? PaymentFrequency);
+public sealed record Product([property: JsonRequired] string Id, [property: JsonRequired] string Name, string? ProductType, string? PaymentType, string? PaymentFrequency)
+{
+    /// <summary>Fixed agreement pricing kind, when provided by the full catalogue.</summary>
+    public string? FixedPriceKind { get; init; }
+}
 /// <summary>Grid supplier.</summary>
 /// <param name="Id">Stable ID.</param><param name="Name">Display name.</param><param name="CustomerGroups">Customer groups.</param>
 public sealed record Supplier([property: JsonRequired] string Id, [property: JsonRequired] string Name, IReadOnlyList<CustomerGroup>? CustomerGroups)

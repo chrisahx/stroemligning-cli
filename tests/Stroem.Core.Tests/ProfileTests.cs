@@ -6,6 +6,21 @@ namespace Stroem.Core.Tests;
 /// <summary>SQLite selection persistence tests.</summary>
 public sealed class ProfileTests
 {
+    /// <summary>T003-TC12: an explicit complete replacement can change all settings atomically.</summary>
+    [Fact]
+    public void T003_TC12_CompleteReplacement()
+    {
+        using var directory = new TestDirectory();
+        var store = new ProfileStore(directory.Path);
+        var previous = new Profile("old", "Old", "old-product", "Old product", "variable", "DK1", "old-grid", "Old grid", null, null, null) { SupplierArea = "DK1", ProductArea = "DK1" };
+        var replacement = new Profile("new", "New", "new-product", "New product", "fixed", "DK2", "new-grid", "New grid", "group", new DateOnly(2026, 1, 1), 0.7m) { SupplierArea = "DK2", ProductArea = "DK2" };
+        store.Save(previous);
+        store.ReplaceCompleteSelection(replacement);
+        Assert.Equal(replacement, new ProfileStore(directory.Path).Read());
+        Assert.Throws<ArgumentException>(() => store.ReplaceCompleteSelection(replacement with { SupplierArea = "DK1" }));
+        Assert.Equal(replacement, store.Read());
+    }
+
     /// <summary>TC01: selection persists across independent stores.</summary>
     [Fact]
     public void T002_TC01_ProfileRoundTrip()

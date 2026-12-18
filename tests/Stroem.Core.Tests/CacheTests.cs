@@ -7,6 +7,55 @@ namespace Stroem.Core.Tests;
 /// <summary>Cache integration tests.</summary>
 public sealed class CacheTests
 {
+    /// <summary>T003-TC11: full catalogue metadata is cached separately from lean data.</summary>
+    [Fact]
+    public async Task T003_TC11_FullCatalogueCacheSeparation()
+    {
+        using var directory = new TestDirectory();
+        var queries = new List<string>();
+        using var handler = new FakeHandler(request =>
+        {
+            queries.Add(request.RequestUri!.Query);
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("[{\"slug\":\"s\",\"name\":\"S\",\"products\":[{\"id\":\"p\",\"name\":\"P\",\"productType\":\"fixed\",\"fixedPriceKind\":\"signup\"}] }]") };
+        });
+        using var service = new StroemService(directory.Path, new Uri("https://example.test"), handler);
+        await service.GetCompaniesAsync("DK1");
+        CacheResult<IReadOnlyList<Company>> full = await service.GetCompanyDetailsAsync("DK1");
+        Assert.False(full.FromCache);
+        Assert.Equal("signup", full.Value[0].Products[0].FixedPriceKind);
+        Assert.True((await service.GetCompanyDetailsAsync("DK1")).FromCache);
+        Assert.Equal(2, queries.Count);
+        Assert.Contains("lean=true", queries[0], StringComparison.Ordinal);
+        Assert.Contains("lean=false", queries[1], StringComparison.Ordinal);
+    }
+
+    /// <summary>T003-TC11: detail/lean requests share durable route feedback, not cache entries.</summary>
+    [Fact]
+    public async Task T003_TC11_CataloguesShareQuota()
+    {
+        using var directory = new TestDirectory();
+        var clock = new TestClock(new DateTimeOffset(2026, 3, 29, 10, 0, 0, TimeSpan.Zero));
+        int calls = 0;
+        using var firstHandler = new FakeHandler(_ =>
+        {
+            calls++;
+            var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("[]") };
+            response.Headers.TryAddWithoutValidation("RateLimit-Remaining", "0");
+            response.Headers.TryAddWithoutValidation("RateLimit-Reset", "600");
+            return response;
+        });
+        using (var first = new StroemService(directory.Path, new Uri("https://example.test"), firstHandler, clock))
+        {
+            await first.GetCompaniesAsync("DK1");
+        }
+        using var nextHandler = new FakeHandler(_ => { calls++; throw new InvalidOperationException("Must not dispatch"); });
+        using var next = new StroemService(directory.Path, new Uri("https://example.test"), nextHandler, clock);
+        Assert.True((await next.GetCompaniesAsync("DK1")).FromCache);
+        RateLimitException blocked = await Assert.ThrowsAsync<RateLimitException>(() => next.GetCompanyDetailsAsync("DK1"));
+        Assert.Equal(clock.GetUtcNow().AddMinutes(10), blocked.RetryAt);
+        Assert.Equal(1, calls);
+    }
+
     /// <summary>TC04: identical catalogue queries are cached, but regions differ.</summary>
     [Fact]
     public async Task T002_TC04_CatalogueKeys()
