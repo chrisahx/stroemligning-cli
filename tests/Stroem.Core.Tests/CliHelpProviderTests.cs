@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 using System.Text.Json;
 using Stroem.Cli;
 using Xunit;
@@ -112,6 +113,8 @@ public sealed class CliHelpProviderTests
         {
             RedirectStandardOutput = true,
             RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8,
         };
         process.StartInfo.ArgumentList.Add(typeof(Profile).Assembly.Location);
         foreach (string arg in args)
