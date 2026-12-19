@@ -6,6 +6,36 @@ Local selection **does not change your real electricity contract**.
 
 ## Build and install
 
+### Install or update (Linux and macOS)
+
+Copy and paste:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/chrisahx/stroemligning-cli/main/install.sh -o install-stroem.sh && bash install-stroem.sh
+```
+
+Or download and inspect the script before running it:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/chrisahx/stroemligning-cli/main/install.sh -o install-stroem.sh
+less install-stroem.sh
+bash install-stroem.sh
+```
+
+This installs the latest **stable CLI** release at `~/.local/bin/stroem`. Add `~/.local/bin` to your PATH if needed. No sudo or .NET SDK/runtime is required. Rerun to update, or pin a release and choose another directory:
+
+```sh
+bash install-stroem.sh --version v0.1.0
+bash install-stroem.sh --install-dir "$HOME/bin"
+stroem --version
+```
+
+Linux (glibc) and macOS on x64 and ARM64 are supported; Alpine/musl is not included. The installer requires Bash, curl, tar and `sha256sum` or `shasum`. It verifies `SHA256SUMS`, validates the archive, checks `stroem --version` against the release tag, then atomically switches the command to a private versioned bundle under `~/.local/bin/.stroem-bundles/`. Failed updates preserve your existing command and never modify your saved selection database. Older bundles are retained for running processes; remove unused ones manually, never the active symlink target.
+
+A published stable CLI release must exist before the default installer can succeed; prereleases require `--version`. Checksums detect corruption, not a compromised release server. Releases are initially unsigned/not notarized, so OS trust policies may require review or block execution. Do not disable system security globally.
+
+### Build from source
+
 Use SDK **11.0.100** (pinned in `global.json`).
 
 ```bash
@@ -14,9 +44,11 @@ dotnet test -c Release
 dotnet run --project src/Stroem.Cli -c Release -- --help
 ```
 
-Standalone CLI releases use `vMAJOR.MINOR.PATCH` tags; download the matching
-`stroem-cli-VERSION-RID.tar.gz` (Linux/macOS) or `.zip` (Windows) from this repository's
-GitHub Releases, verify `SHA256SUMS`, and extract the **whole directory**. Run `stroem`
+Standalone CLI releases use `vMAJOR.MINOR.PATCH` tags; the installer above consumes
+them automatically. For a manual install or Windows, download the matching
+`stroem-cli-VERSION-RID.tar.gz` (Linux/macOS) or `.zip` (Windows) — VERSION has no
+leading `v`, e.g. `stroem-cli-0.1.0-linux-x64.tar.gz` — from this repository's GitHub
+Releases, verify `SHA256SUMS`, and extract the **whole directory**. Run `stroem`
 (`stroem.exe` on Windows), or put that directory on PATH. Standalone archives include
 the runtime and SQLite native assets; no separately installed .NET runtime is needed.
 Keep the archive's `licenses/` directory: it contains the bundled runtime's actual
@@ -25,8 +57,9 @@ and `PROVENANCE.json` with source URLs/hashes. The root `LICENSE` remains this
 project's MIT license, not a substitute for dependency notices. Packaging fails
 if required notices are missing or an unreviewed dependency version is encountered.
 See [notice provenance and update procedure](notices/README.md).
-Supported build targets: linux/osx/win, x64/arm64. No global-tool package or installer
-is provided. For a local current-platform build (replace the RID as appropriate):
+Supported build targets: linux/osx/win, x64/arm64. There is no global-tool package;
+use the installer above (Linux/macOS) or the manual download (all platforms).
+For a local current-platform build (replace the RID as appropriate):
 
 ```bash
 dotnet publish src/Stroem.Cli -c Release -r linux-x64 -p:PublishProfile=Standalone -p:Version=0.1.0 -o artifacts/publish
@@ -170,7 +203,9 @@ bash scripts/smoke-core.sh 0.1.0 artifacts/core
 .NET tests use fake HTTP/temp SQLite; the independent consumer uses only the newly
 packed nupkg and fake HTTP, with a new local feed/cache/consumer on every run. CLI smoke
 uses a temporary database/home and disabled proxies, runs only help/profile show,
-and cleans its state. No validation script calls the live electricity API or releases
+and cleans its state. Installer tests stub curl/uname with offline fixtures; set
+`STROEM_TEST_RELEASE_DIR` to a built release directory to additionally install and
+smoke a real archive. No validation script calls the live electricity API or releases
 anything. Formatting is scoped to the new packaging fixture, not a blanket rewrite
 of older source. CI runs Release build/tests on Linux/Windows/macOS, package smoke,
 and six host-matched standalone builds/smokes. Remote platforms require CI execution;

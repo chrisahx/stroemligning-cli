@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 using Stroem.Cli;
 using Xunit;
 
@@ -89,5 +90,30 @@ public sealed class CliCommandTests
         await process.WaitForExitAsync();
         Assert.Equal(0, process.ExitCode);
         Assert.Contains("no provider/agreement selected", output, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Installer contract: --version reports the assembly version and touches no state.</summary>
+    [Fact]
+    public async Task Version_reports_the_assembly_informational_version()
+    {
+        using var process = new Process();
+        process.StartInfo = new ProcessStartInfo("dotnet")
+        {
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+        process.StartInfo.ArgumentList.Add(typeof(Profile).Assembly.Location);
+        process.StartInfo.ArgumentList.Add("--version");
+        Assert.True(process.Start());
+        string output = await process.StandardOutput.ReadToEndAsync();
+        string errors = await process.StandardError.ReadToEndAsync();
+        await process.WaitForExitAsync();
+        Assert.Equal(0, process.ExitCode);
+        string expected = typeof(CliApplication)
+            .Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!
+            .InformationalVersion.Split('+')[0];
+        Assert.Equal(expected, output.Trim());
+        Assert.Matches(@"^\d+\.\d+\.\d+", output.Trim());
+        Assert.Equal(string.Empty, errors);
     }
 }

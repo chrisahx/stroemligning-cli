@@ -1,3 +1,4 @@
+using System.Reflection;
 using Spectre.Console;
 using Spectre.Console.Cli;
 
@@ -27,6 +28,7 @@ public static class CliApplication
         app.Configure(config =>
         {
             config.SetApplicationName("stroem");
+            config.SetApplicationVersion(InformationalVersion());
             config.ConfigureConsole(
                 AnsiConsole.Create(
                     new AnsiConsoleSettings
@@ -95,6 +97,12 @@ public static class CliApplication
                 .ConfigureAwait(false);
         }
     }
+
+    /// <summary>Assembly informational version without source-revision suffix, reported by --version.</summary>
+    private static string InformationalVersion() =>
+        typeof(CliApplication)
+            .Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!
+            .InformationalVersion.Split('+')[0];
 
     private sealed class Registrar(CommandRuntime runtime) : ITypeRegistrar
     {
