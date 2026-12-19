@@ -40,10 +40,12 @@ public sealed class SelectionSettings : AreaSettings
 {
     /// <summary>Exact company slug.</summary>
     [CommandOption("--company <ID>")]
+    [Description("Exact company slug from companies search.")]
     public string? Company { get; init; }
 
     /// <summary>Exact agreement ID.</summary>
     [CommandOption("--product <ID>")]
+    [Description("Exact agreement ID from companies search.")]
     public string? Product { get; init; }
 
     /// <summary>Exact grid supplier ID.</summary>
@@ -79,10 +81,12 @@ public sealed class LocationSettings : CliSettings
 
     /// <summary>Latitude.</summary>
     [CommandOption("--latitude <NUMBER>")]
+    [Description("Latitude in decimal degrees; supply with --longitude, not --postal-code.")]
     public decimal? Latitude { get; init; }
 
     /// <summary>Longitude.</summary>
     [CommandOption("--longitude <NUMBER>")]
+    [Description("Longitude in decimal degrees; supply with --latitude, not --postal-code.")]
     public decimal? Longitude { get; init; }
 }
 

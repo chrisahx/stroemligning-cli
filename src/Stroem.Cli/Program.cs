@@ -1,5 +1,7 @@
+using System.Text;
 using Stroem.Cli;
 
+Console.OutputEncoding = new UTF8Encoding(false);
 using var cancellation = new CancellationTokenSource();
 ConsoleCancelEventHandler handler = (_, e) =>
 {
