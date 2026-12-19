@@ -1,0 +1,67 @@
+name: Build standalone CLI
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: linux-x64
+            runner: ubuntu-24.04
+          - rid: linux-arm64
+            runner: ubuntu-24.04-arm
+          - rid: osx-x64
+            runner: macos-15-intel
+          - rid: osx-arm64
+            runner: macos-15
+          - rid: win-x64
+            runner: windows-2025
+          - rid: win-arm64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    env:
+      VERSION: ${{ inputs.version }}
+      RID: ${{ matrix.rid }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate version, publish and archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/release.py version "v$VERSION"
+          dotnet publish src/Stroem.Cli -c Release -r "$RID" -p:PublishProfile=Standalone -p:Version="$VERSION" -o artifacts/publish
+          python scripts/release.py package-cli --tag "v$VERSION" --rid "$RID" --publish artifacts/publish --output artifacts/release
+          python scripts/release.py checksums artifacts/release
+      - name: Smoke extracted archive on matching host architecture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -c 'import pathlib,shutil; a=next(p for p in pathlib.Path("artifacts/release").iterdir() if p.name.endswith((".tar.gz", ".zip"))); shutil.unpack_archive(a, "artifacts/extracted")'
+          executable=stroem
+          if [[ "$RID" == win-* ]]; then executable=stroem.exe; fi
+          python scripts/release.py smoke "artifacts/extracted/$executable"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: stroem-cli-${{ matrix.rid }}
+          path: artifacts/release/*
+          if-no-files-found: error

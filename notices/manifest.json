@@ -1,0 +1,149 @@
+{
+  "files": {
+    "microsoft-sqlite/LICENSE.TXT": {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    },
+    "sqlitepclraw-core/LICENSE.TXT": {
+      "source": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/ed046114d5a30534e13294d94d78eb73de896ad4/LICENSE.TXT",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "sqlitepclraw-core/NOTICE.TXT": {
+      "source": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/ed046114d5a30534e13294d94d78eb73de896ad4/NOTICE.TXT",
+      "sha256": "1ccf7f1fb53ce0402ce160838113c3d104f7b6a710f20e9379863883d581dc1e",
+      "sourceSha256": "5a1ab2f670f86dd2f8d42e40a8459cc278ca6d5225a7e2a5fa3ea0184396a6d9",
+      "normalization": "trim trailing ASCII spaces per line; remove redundant final blank lines; retain one final LF"
+    },
+    "sqlitepclraw-config/LICENSE.TXT": {
+      "source": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/96043b8cff323f21919df86a431c136655d81b4a/LICENSE.TXT",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "sqlitepclraw-config/NOTICE.TXT": {
+      "source": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/96043b8cff323f21919df86a431c136655d81b4a/NOTICE.TXT",
+      "sha256": "1ccf7f1fb53ce0402ce160838113c3d104f7b6a710f20e9379863883d581dc1e",
+      "sourceSha256": "5a1ab2f670f86dd2f8d42e40a8459cc278ca6d5225a7e2a5fa3ea0184396a6d9",
+      "normalization": "trim trailing ASCII spaces per line; remove redundant final blank lines; retain one final LF"
+    },
+    "spectre-console/LICENSE.md": {
+      "source": "https://raw.githubusercontent.com/spectreconsole/spectre.console/d34b263d0a16e809ba6e9a251a2533bc26e0158b/LICENSE.md",
+      "sha256": "3b7331fb6deae7edd8e09f16173b9c61de0358c86cccd69de894ed3643d0ca91"
+    },
+    "spectre-cli/LICENSE.md": {
+      "source": "https://raw.githubusercontent.com/spectreconsole/spectre.console.cli/6f30fcabec457a6e5c10870cefb62fe8259ecb1c/LICENSE.md",
+      "sha256": "3b7331fb6deae7edd8e09f16173b9c61de0358c86cccd69de894ed3643d0ca91"
+    },
+    "sqlite/LICENSE.txt": {
+      "source": "https://api.nuget.org/v3-flatcontainer/sqlite/3.53.4/sqlite.3.53.4.nupkg#LICENSE.txt",
+      "sha256": "6ea0f46456e631703902146c937a94c7664d433b0671cd1c75af19a87de02fe9",
+      "sourceSha256": "99464c3a88df7b708ce59e462cdcb85f72dfc9b1335b4fcc68be56131b634b95",
+      "normalization": "trim trailing ASCII spaces per line; remove redundant final blank lines; retain one final LF"
+    }
+  },
+  "packages": {
+    "Microsoft.Data.Sqlite/11.0.1": {
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "nuspecSha256": "c75744243557c3f5b2617fcb8c79f6bbf1e6de96044e05f764de2b49a1f2999d",
+      "notices": [
+        "microsoft-sqlite/LICENSE.TXT"
+      ],
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/microsoft.data.sqlite/11.0.1/microsoft.data.sqlite.11.0.1.nupkg#microsoft.data.sqlite.nuspec"
+    },
+    "Microsoft.Data.Sqlite.Core/11.0.1": {
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "nuspecSha256": "03b23bf8ccc59bc76fc6f78161b6cf40382f2e491e76f00f0f371555c8e99f19",
+      "notices": [
+        "microsoft-sqlite/LICENSE.TXT"
+      ],
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/microsoft.data.sqlite.core/11.0.1/microsoft.data.sqlite.core.11.0.1.nupkg#microsoft.data.sqlite.core.nuspec"
+    },
+    "Spectre.Console/0.55.0": {
+      "copyright": "Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi",
+      "license": "MIT",
+      "nuspecSha256": "35920ad4915072cadde4d54ee36d36b904c37ee384ba6ca20251a3ddf5c49acf",
+      "notices": [
+        "spectre-console/LICENSE.md"
+      ],
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/spectre.console/0.55.0/spectre.console.0.55.0.nupkg#spectre.console.nuspec"
+    },
+    "Spectre.Console.Ansi/0.55.0": {
+      "copyright": "Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi",
+      "license": "MIT",
+      "nuspecSha256": "31591eeb75434b3edfc6ceb2cff5484e2fe49e3abc9b188ceb39a77ba49b96fe",
+      "notices": [
+        "spectre-console/LICENSE.md"
+      ],
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/spectre.console.ansi/0.55.0/spectre.console.ansi.0.55.0.nupkg#spectre.console.ansi.nuspec"
+    },
+    "Spectre.Console.Cli/0.55.0": {
+      "copyright": "Patrik Svensson, Phil Scott, Nils Andresen, Cédric Luthi, Frank Ray",
+      "license": "MIT",
+      "nuspecSha256": "dbc56439f1d52c833b89823587b6dfa22a7c5ce5d79a22913f0cb2b67fdf7d21",
+      "notices": [
+        "spectre-cli/LICENSE.md"
+      ],
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/spectre.console.cli/0.55.0/spectre.console.cli.0.55.0.nupkg#spectre.console.cli.nuspec"
+    },
+    "SQLite/3.53.4": {
+      "copyright": "Copyright 2014-2026 SourceGear, LLC",
+      "license": "LICENSE.txt",
+      "nuspecSha256": "1906405626c16170e296ce60d064422efa08ab43348cedcf3d13d8338543685f",
+      "notices": [
+        "sqlite/LICENSE.txt"
+      ],
+      "licenseType": "file",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/sqlite/3.53.4/sqlite.3.53.4.nupkg#sqlite.nuspec"
+    },
+    "SQLitePCLRaw.bundle_e_sqlite3/3.0.5": {
+      "copyright": "Copyright 2014-2026 SourceGear, LLC",
+      "license": "Apache-2.0",
+      "nuspecSha256": "22841a35aa62d16a8e393d3a187fab4e3454200e6502ce552bbca4b89399447b",
+      "notices": [
+        "sqlitepclraw-config/LICENSE.TXT",
+        "sqlitepclraw-config/NOTICE.TXT"
+      ],
+      "licenseSource": "SQLitePCLRaw.config.e_sqlite3/3.0.5 (exact dependency; bundle nuspec has no repository commit)",
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.bundle_e_sqlite3/3.0.5/sqlitepclraw.bundle_e_sqlite3.3.0.5.nupkg#sqlitepclraw.bundle_e_sqlite3.nuspec"
+    },
+    "SQLitePCLRaw.config.e_sqlite3/3.0.5": {
+      "copyright": "Copyright 2014-2026 SourceGear, LLC",
+      "license": "Apache-2.0",
+      "nuspecSha256": "010bdb201bc641031ab0c9deaed6843193416215fc9e6d91a216317e087118b5",
+      "notices": [
+        "sqlitepclraw-config/LICENSE.TXT",
+        "sqlitepclraw-config/NOTICE.TXT"
+      ],
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.config.e_sqlite3/3.0.5/sqlitepclraw.config.e_sqlite3.3.0.5.nupkg#sqlitepclraw.config.e_sqlite3.nuspec"
+    },
+    "SQLitePCLRaw.core/3.0.5": {
+      "copyright": "Copyright 2014-2025 SourceGear, LLC",
+      "license": "Apache-2.0",
+      "nuspecSha256": "094854edfffc182626e9787e8005198bc1cb881666ca7fd68d75336e9b53bf2c",
+      "notices": [
+        "sqlitepclraw-core/LICENSE.TXT",
+        "sqlitepclraw-core/NOTICE.TXT"
+      ],
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.core/3.0.5/sqlitepclraw.core.3.0.5.nupkg#sqlitepclraw.core.nuspec"
+    },
+    "SQLitePCLRaw.provider.e_sqlite3/3.0.5": {
+      "copyright": "Copyright 2014-2025 SourceGear, LLC",
+      "license": "Apache-2.0",
+      "nuspecSha256": "8fd3ecbac20be3144f10d021bba5962eec6a55f2fd2cbb67f816644a5bdcc46d",
+      "notices": [
+        "sqlitepclraw-core/LICENSE.TXT",
+        "sqlitepclraw-core/NOTICE.TXT"
+      ],
+      "licenseType": "expression",
+      "nuspecSource": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.provider.e_sqlite3/3.0.5/sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg#sqlitepclraw.provider.e_sqlite3.nuspec"
+    }
+  }
+}

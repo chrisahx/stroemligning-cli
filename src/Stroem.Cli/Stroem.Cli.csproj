@@ -4,8 +4,19 @@
     <ProjectReference Include="..\Stroem.Core\Stroem.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Spectre.Console.Cli" Version="0.55.0" />
+  </ItemGroup>
+
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <AssemblyName>stroem</AssemblyName>
+    <Version>0.1.0</Version>
+    <Product>Stroem CLI</Product>
+    <Description>Anonymous Strømligning electricity discovery and prices with local SQLite state.</Description>
+    <RepositoryUrl>https://github.com/chrisahx/stroemligning-cli</RepositoryUrl>
+    <IsPackable>false</IsPackable>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

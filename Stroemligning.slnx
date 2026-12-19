@@ -3,4 +3,7 @@
     <Project Path="src/Stroem.Cli/Stroem.Cli.csproj" />
     <Project Path="src/Stroem.Core/Stroem.Core.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Stroem.Core.Tests/Stroem.Core.Tests.csproj" />
+  </Folder>
 </Solution>

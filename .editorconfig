@@ -1,0 +1,493 @@
+# ============================================================
+# .editorconfig
+# Strict .NET / C# Coding Standards
+#
+# Formatting: CSharpier
+# Code style: Roslyn
+# Code quality: .NET Analyzers
+#
+# Intended for modern .NET projects.
+# ============================================================
+
+root = true
+
+# ============================================================
+# 1. General Editor Settings
+# ============================================================
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,jsonc,yml,yaml}]
+indent_size = 2
+
+[*.{csproj,props,targets,xml,config}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+# ============================================================
+# 2. C# Rules
+# ============================================================
+
+[*.cs]
+
+# ------------------------------------------------------------
+# Formatting ownership
+# ------------------------------------------------------------
+
+# CSharpier handles C# formatting.
+# Disable Roslyn's formatting diagnostic to prevent conflicts.
+dotnet_diagnostic.IDE0055.severity = none
+
+# ------------------------------------------------------------
+# Using directives
+# ------------------------------------------------------------
+
+# Remove unnecessary usings.
+dotnet_diagnostic.IDE0005.severity = error
+
+# Prefer System namespaces first.
+dotnet_sort_system_directives_first = true
+
+# Do not require separate groups of using directives.
+dotnet_separate_import_directive_groups = false
+
+# Prefer using directives outside namespaces.
+csharp_using_directive_placement = outside_namespace:error
+
+# ------------------------------------------------------------
+# Namespace declarations
+# ------------------------------------------------------------
+
+# Prefer file-scoped namespaces.
+csharp_style_namespace_declarations = file_scoped
+
+dotnet_diagnostic.IDE0161.severity = error
+
+# ------------------------------------------------------------
+# Type inference / var
+# ------------------------------------------------------------
+
+# Explicit types for built-in types.
+# int count = 10;
+csharp_style_var_for_built_in_types = false
+
+# Use var when the type is obvious.
+# var customer = new Customer();
+csharp_style_var_when_type_is_apparent = true
+
+# Prefer explicit types elsewhere.
+csharp_style_var_elsewhere = false
+
+dotnet_diagnostic.IDE0007.severity = warning
+dotnet_diagnostic.IDE0008.severity = warning
+
+# ------------------------------------------------------------
+# Accessibility modifiers
+# ------------------------------------------------------------
+
+# Always require accessibility modifiers.
+dotnet_style_require_accessibility_modifiers = always
+
+dotnet_diagnostic.IDE0040.severity = error
+
+# ------------------------------------------------------------
+# Readonly fields
+# ------------------------------------------------------------
+
+# Prefer readonly for fields assigned only during initialization.
+dotnet_style_readonly_field = true
+
+dotnet_diagnostic.IDE0044.severity = warning
+
+# ------------------------------------------------------------
+# Object / Collection Initialization
+# ------------------------------------------------------------
+
+# Prefer object initializers.
+dotnet_style_object_initializer = true
+
+dotnet_diagnostic.IDE0017.severity = warning
+
+# Prefer collection initializers.
+dotnet_style_collection_initializer = true
+
+dotnet_diagnostic.IDE0028.severity = warning
+
+# Prefer collection expressions where types match exactly.
+# This is more conservative than when_types_loosely_match.
+dotnet_style_prefer_collection_expression = when_types_exactly_match
+
+dotnet_diagnostic.IDE0300.severity = warning
+dotnet_diagnostic.IDE0301.severity = warning
+
+# Prefer target-typed new when obvious.
+csharp_style_implicit_object_creation_when_type_is_apparent = true
+
+dotnet_diagnostic.IDE0090.severity = warning
+
+# ------------------------------------------------------------
+# Properties
+# ------------------------------------------------------------
+
+# Prefer auto-properties where possible.
+dotnet_style_prefer_auto_properties = true
+
+dotnet_diagnostic.IDE0032.severity = warning
+
+# ------------------------------------------------------------
+# Null Handling
+# ------------------------------------------------------------
+
+# Prefer null-coalescing.
+dotnet_style_coalesce_expression = true
+
+# Prefer null propagation.
+dotnet_style_null_propagation = true
+
+# Prefer "is null" instead of ReferenceEquals.
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true
+
+dotnet_diagnostic.IDE0029.severity = warning
+dotnet_diagnostic.IDE0030.severity = warning
+dotnet_diagnostic.IDE0031.severity = warning
+dotnet_diagnostic.IDE0041.severity = warning
+
+# ------------------------------------------------------------
+# Boolean Expressions
+# ------------------------------------------------------------
+
+# Prefer simplified boolean expressions.
+dotnet_style_prefer_simplified_boolean_expressions = true
+
+dotnet_diagnostic.IDE0075.severity = warning
+
+# ------------------------------------------------------------
+# Pattern Matching
+# ------------------------------------------------------------
+
+csharp_style_pattern_matching_over_is_with_cast_check = true
+csharp_style_pattern_matching_over_as_with_null_check = true
+csharp_style_prefer_pattern_matching = true
+csharp_style_prefer_not_pattern = true
+csharp_style_prefer_extended_property_pattern = true
+
+dotnet_diagnostic.IDE0019.severity = warning
+dotnet_diagnostic.IDE0020.severity = warning
+dotnet_diagnostic.IDE0038.severity = warning
+dotnet_diagnostic.IDE0066.severity = warning
+dotnet_diagnostic.IDE0083.severity = warning
+dotnet_diagnostic.IDE0170.severity = warning
+
+# ------------------------------------------------------------
+# Switch Expressions
+# ------------------------------------------------------------
+
+# Prefer switch expressions when appropriate.
+csharp_style_prefer_switch_expression = true
+
+# ------------------------------------------------------------
+# Control Flow
+# ------------------------------------------------------------
+
+# Always require braces.
+# if (condition)
+# {
+#     DoSomething();
+# }
+csharp_prefer_braces = true
+
+dotnet_diagnostic.IDE0011.severity = error
+
+# Prefer traditional if/return for readability.
+dotnet_style_prefer_conditional_expression_over_return = false
+
+dotnet_style_prefer_conditional_expression_over_assignment = false
+
+# ------------------------------------------------------------
+# Using Statements
+# ------------------------------------------------------------
+
+# Prefer using declarations where appropriate.
+csharp_prefer_simple_using_statement = true
+
+dotnet_diagnostic.IDE0063.severity = warning
+
+# ------------------------------------------------------------
+# Throw Expressions
+# ------------------------------------------------------------
+
+csharp_style_throw_expression = true
+
+dotnet_diagnostic.IDE0016.severity = warning
+
+# ------------------------------------------------------------
+# Expression-bodied Members
+# ------------------------------------------------------------
+
+# These are language-style preferences, not formatting rules.
+# CSharpier still controls their visual layout.
+
+csharp_style_expression_bodied_methods = when_on_single_line
+csharp_style_expression_bodied_constructors = false
+csharp_style_expression_bodied_properties = when_on_single_line
+csharp_style_expression_bodied_accessors = when_on_single_line
+csharp_style_expression_bodied_operators = when_on_single_line
+csharp_style_expression_bodied_indexers = when_on_single_line
+
+# ------------------------------------------------------------
+# Member Qualification
+# ------------------------------------------------------------
+
+# Do not require "this." when unnecessary.
+dotnet_style_qualification_for_field = false
+dotnet_style_qualification_for_property = false
+dotnet_style_qualification_for_method = false
+dotnet_style_qualification_for_event = false
+
+dotnet_diagnostic.IDE0003.severity = warning
+
+# ------------------------------------------------------------
+# Tuple Naming
+# ------------------------------------------------------------
+
+dotnet_style_explicit_tuple_names = true
+dotnet_style_prefer_inferred_tuple_names = true
+
+# ------------------------------------------------------------
+# Unnecessary Code
+# ------------------------------------------------------------
+
+# Simplify names.
+dotnet_diagnostic.IDE0001.severity = warning
+dotnet_diagnostic.IDE0002.severity = warning
+
+# Remove unnecessary casts.
+dotnet_diagnostic.IDE0004.severity = warning
+
+# Remove unused private members.
+dotnet_diagnostic.IDE0051.severity = error
+
+# Remove unread private members.
+dotnet_diagnostic.IDE0052.severity = error
+
+# Remove unnecessary assignments.
+dotnet_diagnostic.IDE0059.severity = warning
+
+# Remove unnecessary suppression.
+dotnet_diagnostic.IDE0079.severity = warning
+
+# ------------------------------------------------------------
+# Naming Conventions
+# ------------------------------------------------------------
+
+# Naming violations should fail the build.
+dotnet_diagnostic.IDE1006.severity = error
+
+# ------------------------------------------------------------
+# Naming Styles
+# ------------------------------------------------------------
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+
+dotnet_naming_style.interface_style.required_prefix = I
+dotnet_naming_style.interface_style.capitalization = pascal_case
+
+# ------------------------------------------------------------
+# Interfaces: IMyInterface
+# ------------------------------------------------------------
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = *
+
+dotnet_naming_rule.interfaces.symbols = interfaces
+dotnet_naming_rule.interfaces.style = interface_style
+dotnet_naming_rule.interfaces.severity = error
+
+# ------------------------------------------------------------
+# Types: PascalCase
+# ------------------------------------------------------------
+
+dotnet_naming_symbols.types.applicable_kinds = class, struct, enum, delegate
+dotnet_naming_symbols.types.applicable_accessibilities = *
+
+dotnet_naming_rule.types.symbols = types
+dotnet_naming_rule.types.style = pascal_case
+dotnet_naming_rule.types.severity = error
+
+# ------------------------------------------------------------
+# Methods / Properties / Events: PascalCase
+# ------------------------------------------------------------
+
+dotnet_naming_symbols.members.applicable_kinds = method, property, event
+dotnet_naming_symbols.members.applicable_accessibilities = *
+
+dotnet_naming_rule.members.symbols = members
+dotnet_naming_rule.members.style = pascal_case
+dotnet_naming_rule.members.severity = error
+
+# ------------------------------------------------------------
+# Private fields: _camelCase
+# ------------------------------------------------------------
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+dotnet_naming_rule.private_fields.symbols = private_fields
+dotnet_naming_rule.private_fields.style = underscore_camel_case
+dotnet_naming_rule.private_fields.severity = error
+
+# ------------------------------------------------------------
+# Constants: PascalCase
+# ------------------------------------------------------------
+
+dotnet_naming_symbols.constants.applicable_kinds = field, local
+dotnet_naming_symbols.constants.applicable_accessibilities = *
+dotnet_naming_symbols.constants.required_modifiers = const
+
+dotnet_naming_rule.constants.symbols = constants
+dotnet_naming_rule.constants.style = pascal_case
+dotnet_naming_rule.constants.severity = error
+
+# ------------------------------------------------------------
+# Parameters: camelCase
+# ------------------------------------------------------------
+
+dotnet_naming_symbols.parameters.applicable_kinds = parameter
+dotnet_naming_symbols.parameters.applicable_accessibilities = *
+
+dotnet_naming_rule.parameters.symbols = parameters
+dotnet_naming_rule.parameters.style = camel_case
+dotnet_naming_rule.parameters.severity = error
+
+# ============================================================
+# 3. Code Quality Analyzers
+# ============================================================
+
+# ------------------------------------------------------------
+# Exception Handling
+# ------------------------------------------------------------
+
+# Do not catch general exception types.
+dotnet_diagnostic.CA1031.severity = warning
+
+# Preserve stack traces when rethrowing.
+dotnet_diagnostic.CA2200.severity = error
+
+# Correctly construct argument exceptions.
+dotnet_diagnostic.CA2208.severity = warning
+
+# ------------------------------------------------------------
+# Resource Management
+# ------------------------------------------------------------
+
+# Dispose objects before losing scope.
+dotnet_diagnostic.CA2000.severity = warning
+
+# Dispose IDisposable fields.
+dotnet_diagnostic.CA2213.severity = warning
+
+# ------------------------------------------------------------
+# Async / Await
+# ------------------------------------------------------------
+
+# Prefer async methods inside async methods.
+dotnet_diagnostic.CA1849.severity = warning
+
+# Forward CancellationToken parameters.
+dotnet_diagnostic.CA2016.severity = warning
+
+# Correct ValueTask usage.
+dotnet_diagnostic.CA2012.severity = error
+
+# Do not enforce ConfigureAwait(false) globally.
+# Application code and library code have different needs.
+dotnet_diagnostic.CA2007.severity = none
+
+# ------------------------------------------------------------
+# Logging
+# ------------------------------------------------------------
+
+# Prefer LoggerMessage / generated logging.
+# dotnet_diagnostic.CA1848.severity = warning
+# Explicitly disable logging performance rules; commenting alone restores SDK defaults.
+dotnet_diagnostic.CA1848.severity = none
+# dotnet_diagnostic.CA1873.severity = warning
+dotnet_diagnostic.CA1873.severity = none
+
+# Require constant logging message templates.
+dotnet_diagnostic.CA2254.severity = error
+
+# ------------------------------------------------------------
+# Performance
+# ------------------------------------------------------------
+
+# Mark members static when possible.
+dotnet_diagnostic.CA1822.severity = warning
+
+# Prefer concrete types where beneficial.
+dotnet_diagnostic.CA1859.severity = suggestion
+
+# Avoid unnecessary zero-length array allocations.
+dotnet_diagnostic.CA1825.severity = warning
+
+# Avoid unnecessary string operations.
+dotnet_diagnostic.CA1845.severity = warning
+
+# ------------------------------------------------------------
+# API Design
+# ------------------------------------------------------------
+
+# Validate public method arguments.
+dotnet_diagnostic.CA1062.severity = warning
+
+# ------------------------------------------------------------
+# Security
+# ------------------------------------------------------------
+
+# Review dynamically constructed SQL queries.
+dotnet_diagnostic.CA2100.severity = warning
+
+# Do not disable certificate validation.
+dotnet_diagnostic.CA5359.severity = error
+
+# Avoid insecure randomness for security-sensitive use.
+dotnet_diagnostic.CA5394.severity = warning
+
+# ------------------------------------------------------------
+# Maintainability
+# ------------------------------------------------------------
+
+# Avoid excessive type coupling.
+dotnet_diagnostic.CA1506.severity = warning
+
+# ============================================================
+# End of configuration
+# ============================================================
+
+# Retain established Razor component and folder names in their code-behind/tests.
+[**/Components/Pages/Public/*.cs]
+dotnet_diagnostic.CA1716.severity = none
+
+[**/Components/Pages/Errors/Error.razor.cs]
+dotnet_diagnostic.CA1716.severity = none
+
+[tests/**/*.cs]
+# Test names describe behavior using underscore-separated words.
+dotnet_diagnostic.CA1707.severity = none
+
+[**/Data/Migrations/**/*.cs]
+# EF Core generates migrations and model snapshots; skip analyzer style/quality rules.
+generated_code = true

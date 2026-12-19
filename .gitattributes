@@ -1,0 +1,4 @@
+# Preserve manifest-hashed notice bytes through Git checkout, including autocrlf=true.
+/notices/** -text
+# Git Bash must receive LF shell scripts on every host.
+/scripts/*.sh text eol=lf
