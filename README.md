@@ -79,6 +79,18 @@ Release workflows attach archives/packages and checksums to GitHub Releases; the
 **do not push to NuGet.org**. Source builds/restores need the normal .NET dependencies;
 only the Core consumer restore uses the isolated package-only feed.
 
+## Agent skill
+
+The portable [Stroem CLI agent skill](skills/stroem-cli/SKILL.md) teaches agents to
+use the installed `stroem` executable for discovery, local profiles and price analysis.
+It includes a [JSON field reference](skills/stroem-cli/references/data.md), timezone/VAT
+rules, quota guidance and data attribution requirements.
+
+Copy the complete `skills/stroem-cli/` directory into your agent's supported skills
+location (for example `~/.agents/skills/stroem-cli/`), keeping `references/` alongside
+`SKILL.md`. Install `stroem` separately and put it on PATH; no authentication is needed.
+The skill does not automatically change your saved profile or real electricity contract.
+
 ## Discover and explicitly select
 
 Examples below assume the extracted executable is on PATH. Discovery/price commands
