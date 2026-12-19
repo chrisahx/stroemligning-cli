@@ -71,7 +71,7 @@ public sealed class CliHelpDocumentationTests
         string text = document.RootElement.GetProperty("data").GetProperty("text").GetString()!;
         Assert.Contains("EXAMPLES:", text);
         Assert.Contains("prices range --from", text);
-        Assert.DoesNotContain("NOTES:", text);
+        Assert.Contains("NOTES:", text);
     }
 
     private static async Task<string> Help(params string[] args)

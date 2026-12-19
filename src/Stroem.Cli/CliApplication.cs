@@ -27,6 +27,7 @@ public static class CliApplication
         var app = new CommandApp(new Registrar(runtime));
         app.Configure(config =>
         {
+            ApplyHelpProvider(config);
             config.SetApplicationName("stroem");
             config.SetApplicationVersion(InformationalVersion());
             config.ConfigureConsole(
@@ -50,7 +51,7 @@ public static class CliApplication
                 b.SetDescription("Discover providers and agreements.");
                 b.AddExample("companies", "search", "--json");
                 b.AddCommand<CompanySearch>("search")
-                    .WithDescription("Search providers and agreements locally by name or ID.")
+                    .WithDescription("Search providers and agreements by name or ID.")
                     .WithExample("companies", "search", "--json");
             });
             config.AddBranch("grid", b =>
@@ -133,6 +134,9 @@ public static class CliApplication
                 .ConfigureAwait(false);
         }
     }
+
+    private static void ApplyHelpProvider(IConfigurator config) =>
+        config.SetHelpProvider(new CliHelpProvider(config.Settings));
 
     /// <summary>Assembly informational version without source-revision suffix, reported by --version.</summary>
     private static string InformationalVersion() =>
