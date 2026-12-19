@@ -41,39 +41,75 @@ public static class CliApplication
             );
             config.PropagateExceptions();
             config.UseStrictParsing();
+            config.Settings.MaximumIndirectExamples = 0;
+            config.Settings.ValidateExamples = true;
+            config.AddExample("companies", "search", "--help");
+            config.AddExample("prices", "now");
             config.AddBranch("companies", b =>
+            {
+                b.SetDescription("Discover providers and agreements.");
+                b.AddExample("companies", "search", "--json");
                 b.AddCommand<CompanySearch>("search")
                     .WithDescription("Search providers and agreements locally by name or ID.")
-            );
+                    .WithExample("companies", "search", "--json");
+            });
             config.AddBranch("grid", b =>
             {
+                b.SetDescription("Discover grid suppliers and location candidates.");
+                b.AddExample("grid", "list", "--json");
                 b.AddCommand<GridList>("list")
-                    .WithDescription("List grid IDs, areas and customer group IDs for manual selection.");
+                    .WithDescription("List grid IDs, areas and customer group IDs for manual selection.")
+                    .WithExample("grid", "list", "--json");
                 b.AddCommand<GridFind>("find")
                     .WithDescription(
                         "Find candidates; never selects automatically. Manual selection: profile select --grid ID."
-                    );
+                    )
+                    .WithExample("grid", "find", "--postal-code", "2100")
+                    .WithExample("grid", "find", "--postal-code", "2100", "--json");
             });
             config.AddBranch("profile", b =>
             {
-                b.AddCommand<ShowProfile>("show").WithDescription("Read the complete local selection without HTTP.");
+                b.SetDescription("Manage the local selection without changing your contract.");
+                b.AddExample("profile", "show");
+                b.AddCommand<ShowProfile>("show")
+                    .WithDescription("Read the complete local selection without HTTP.")
+                    .WithExample("profile", "show");
                 b.AddCommand<ClearProfile>("clear")
-                    .WithDescription("Clear the local selection without changing your contract.");
+                    .WithDescription("Clear the local selection without changing your contract.")
+                    .WithExample("profile", "clear");
                 b.AddCommand<SelectProfile>("select")
                     .WithDescription(
                         "Replace the complete local selection using exact IDs; does not change your real contract."
+                    )
+                    .WithExample(
+                        "profile",
+                        "select",
+                        "--area",
+                        "DK1",
+                        "--company",
+                        "company-id",
+                        "--product",
+                        "product-id",
+                        "--grid",
+                        "grid-id"
                     );
             });
             config.AddBranch("prices", b =>
             {
+                b.SetDescription("Inspect electricity prices and their breakdown.");
+                b.AddExample("prices", "now");
                 b.AddCommand<PriceNow>("now")
-                    .WithDescription("Current full price; DKK/kWh with VAT breakdown, not an invoice.");
+                    .WithDescription("Current full price; DKK/kWh with VAT breakdown, not an invoice.")
+                    .WithExample("prices", "now", "--area", "DK1");
                 b.AddCommand<PriceToday>("today")
-                    .WithDescription("Today in Europe/Copenhagen (DST-aware half-open day).");
+                    .WithDescription("Today in Europe/Copenhagen (DST-aware half-open day).")
+                    .WithExample("prices", "today", "--area", "DK1");
                 b.AddCommand<PriceTomorrow>("tomorrow")
-                    .WithDescription("Tomorrow in Europe/Copenhagen; unpublished prices are not inferred.");
+                    .WithDescription("Tomorrow in Europe/Copenhagen; unpublished prices are not inferred.")
+                    .WithExample("prices", "tomorrow", "--area", "DK2");
                 b.AddCommand<PriceRange>("range")
-                    .WithDescription("Historical or future half-open range; --from/--to require offsets.");
+                    .WithDescription("Historical or future half-open range; --from/--to require offsets.")
+                    .WithExample("prices", "range", "--from", "2026-03-29T00:00:00Z", "--to", "2026-03-30T00:00:00Z");
             });
         });
         try
